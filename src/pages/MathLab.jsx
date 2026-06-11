@@ -27,12 +27,12 @@ export default function MathLab() {
       <div className="max-w-7xl mx-auto py-8">
         <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
           <div className="flex items-center gap-3 mb-2">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-green-600 to-emerald-500 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center shadow-md">
               <Calculator className="w-5 h-5 text-white" />
             </div>
             <div>
-              <h1 className="text-2xl font-bold font-display gradient-text-green">Math Explorer</h1>
-              <p className="text-slate-400 text-sm">Interactive Mathematical Concepts</p>
+              <h1 className="text-2xl font-bold font-display text-slate-900">Math Explorer</h1>
+              <p className="text-slate-500 text-sm">Interactive Mathematical Concepts</p>
             </div>
           </div>
           <div className="flex gap-2 mt-4">
@@ -40,14 +40,14 @@ export default function MathLab() {
               <button key={id} onClick={() => setActiveTab(id)}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all ${
                   activeTab === id
-                    ? 'bg-green-600/20 border border-green-500/40 text-green-300'
-                    : 'glass border border-white/10 text-slate-400 hover:text-white'
+                    ? 'bg-green-50 border border-green-200 text-green-700 shadow-sm'
+                    : 'bg-white border border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-50'
                 }`}>
                 <Icon className="w-4 h-4" />{label}
               </button>
             ))}
             <button onClick={() => setTutorOpen(true)}
-              className="ml-auto flex items-center gap-2 px-4 py-2 rounded-xl text-sm glass border border-violet-500/30 text-violet-300 hover:bg-violet-500/10 transition-all">
+              className="ml-auto flex items-center gap-2 px-4 py-2 rounded-xl text-sm bg-white border border-slate-200 text-blue-600 hover:bg-slate-50 transition-all shadow-sm">
               <Bot className="w-4 h-4" />Ask AI
             </button>
           </div>
@@ -60,17 +60,17 @@ export default function MathLab() {
               {/* Sidebar */}
               <div className="lg:col-span-1 space-y-3">
                 {[
-                  { id: 'sine', name: 'Trigonometry Waves', icon: TrendingUp, color: 'text-blue-400', bg: 'bg-blue-500/10' },
-                  { id: 'geometry', name: 'Geometry & Area', icon: PieChart, color: 'text-purple-400', bg: 'bg-purple-500/10' },
+                  { id: 'sine', name: 'Trigonometry Waves', icon: TrendingUp, color: 'text-blue-600', bg: 'bg-blue-100' },
+                  { id: 'geometry', name: 'Geometry & Area', icon: PieChart, color: 'text-purple-600', bg: 'bg-purple-100' },
                 ].map(viz => (
                   <button key={viz.id} onClick={() => setActiveViz(viz.id)}
-                    className={`w-full flex items-center gap-3 p-4 rounded-2xl border transition-all text-left ${
-                      activeViz === viz.id ? 'border-green-500/50 bg-green-500/10' : 'border-white/10 glass hover:bg-white/5'
+                    className={`w-full flex items-center gap-3 p-4 rounded-2xl border transition-all text-left shadow-sm ${
+                      activeViz === viz.id ? 'border-green-200 bg-green-50' : 'border-slate-200 bg-white hover:bg-slate-50'
                     }`}>
                     <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${viz.bg}`}>
                       <viz.icon className={`w-5 h-5 ${viz.color}`} />
                     </div>
-                    <span className={`font-medium ${activeViz === viz.id ? 'text-white' : 'text-slate-400'}`}>{viz.name}</span>
+                    <span className={`font-medium ${activeViz === viz.id ? 'text-slate-900' : 'text-slate-600'}`}>{viz.name}</span>
                   </button>
                 ))}
               </div>
@@ -156,36 +156,36 @@ function SineWaveExperiment() {
   };
 
   return (
-    <div className="glass border border-blue-500/20 rounded-2xl p-6 space-y-6">
+    <div className="bg-white border border-blue-200 rounded-2xl p-6 space-y-6 shadow-sm">
       <div className="flex items-center justify-between">
-        <h2 className="text-xl font-bold text-white">Trigonometry: Sine Waves</h2>
-        <div className="text-sm text-blue-400 font-mono bg-blue-900/20 px-4 py-2 rounded-lg border border-blue-500/30">
+        <h2 className="text-xl font-bold text-slate-900">Trigonometry: Sine Waves</h2>
+        <div className="text-sm text-blue-700 font-mono bg-blue-50 px-4 py-2 rounded-lg border border-blue-200">
           y = {amplitude} * sin({frequency}x + {phase})
         </div>
       </div>
 
-      <div className="bg-slate-900 rounded-xl overflow-hidden border border-white/10 relative h-[400px]">
+      <div className="bg-slate-50 rounded-xl overflow-hidden border border-slate-200 relative h-[400px]">
         <canvas ref={canvasRef} width={800} height={400} className="w-full h-full object-contain" />
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         <div className="space-y-6">
           <div>
-            <div className="flex justify-between text-sm mb-2 text-slate-300">
+            <div className="flex justify-between text-sm mb-2 text-slate-700 font-medium">
               <span>Amplitude (A)</span>
               <span>{amplitude}</span>
             </div>
             <input type="range" min="10" max="150" value={amplitude} onChange={e => setAmplitude(Number(e.target.value))} className="w-full" />
           </div>
           <div>
-            <div className="flex justify-between text-sm mb-2 text-slate-300">
+            <div className="flex justify-between text-sm mb-2 text-slate-700 font-medium">
               <span>Frequency (B)</span>
               <span>{frequency.toFixed(1)}</span>
             </div>
             <input type="range" min="0.1" max="5" step="0.1" value={frequency} onChange={e => setFrequency(Number(e.target.value))} className="w-full" />
           </div>
           <div>
-            <div className="flex justify-between text-sm mb-2 text-slate-300">
+            <div className="flex justify-between text-sm mb-2 text-slate-700 font-medium">
               <span>Phase Shift (C)</span>
               <span>{phase.toFixed(1)} rad</span>
             </div>
@@ -193,15 +193,15 @@ function SineWaveExperiment() {
           </div>
         </div>
 
-        <div className="glass-strong rounded-xl p-4 border border-white/5 space-y-3">
+        <div className="bg-blue-50 rounded-xl p-4 border border-blue-100 space-y-3">
           <div className="flex items-center justify-between mb-2">
-            <div className="text-sm font-semibold text-blue-300 flex items-center gap-2"><Bot className="w-4 h-4"/> AI Analysis</div>
-            <button onClick={getAiExplanation} disabled={loadingAI} className="text-xs px-2 py-1 rounded bg-blue-500/20 text-blue-300 hover:bg-blue-500/30">
+            <div className="text-sm font-semibold text-blue-700 flex items-center gap-2"><Bot className="w-4 h-4"/> AI Analysis</div>
+            <button onClick={getAiExplanation} disabled={loadingAI} className="text-xs px-3 py-1.5 rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition-colors shadow-sm">
               {loadingAI ? 'Analyzing...' : 'Analyze'}
             </button>
           </div>
           {explanation ? (
-             <p className="text-sm text-slate-300 leading-relaxed whitespace-pre-wrap">{explanation}</p>
+             <p className="text-sm text-slate-700 leading-relaxed whitespace-pre-wrap">{explanation}</p>
           ) : (
             <p className="text-sm text-slate-500 italic">Adjust the wave properties and click analyze to let AI explain how Amplitude, Frequency, and Phase affect the graph.</p>
           )}
@@ -234,7 +234,7 @@ function GeometryExperiment() {
     const centerY = height / 2;
 
     // Draw Grid
-    ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+    ctx.strokeStyle = 'rgba(0,0,0,0.05)';
     ctx.beginPath();
     for(let i=0; i<width; i+=20) { ctx.moveTo(i, 0); ctx.lineTo(i, height); }
     for(let i=0; i<height; i+=20) { ctx.moveTo(0, i); ctx.lineTo(width, i); }
@@ -243,7 +243,7 @@ function GeometryExperiment() {
     // Draw Circle
     ctx.beginPath();
     ctx.arc(centerX, centerY, radius * 2, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(168, 85, 247, 0.2)';
+    ctx.fillStyle = 'rgba(168, 85, 247, 0.1)';
     ctx.fill();
     ctx.strokeStyle = '#a855f7';
     ctx.lineWidth = 3;
@@ -253,14 +253,14 @@ function GeometryExperiment() {
     ctx.beginPath();
     ctx.moveTo(centerX, centerY);
     ctx.lineTo(centerX + radius * 2, centerY);
-    ctx.strokeStyle = '#fff';
+    ctx.strokeStyle = '#64748b';
     ctx.lineWidth = 2;
     ctx.stroke();
 
     // Center dot
     ctx.beginPath();
     ctx.arc(centerX, centerY, 4, 0, Math.PI * 2);
-    ctx.fillStyle = '#fff';
+    ctx.fillStyle = '#64748b';
     ctx.fill();
   };
 
@@ -274,23 +274,23 @@ function GeometryExperiment() {
   };
 
   return (
-    <div className="glass border border-purple-500/20 rounded-2xl p-6 space-y-6">
+    <div className="bg-white border border-purple-200 rounded-2xl p-6 space-y-6 shadow-sm">
       <div className="flex items-center justify-between">
-        <h2 className="text-xl font-bold text-white">Geometry: The Circle</h2>
-        <div className="flex gap-4 text-sm text-purple-400 font-mono bg-purple-900/20 px-4 py-2 rounded-lg border border-purple-500/30">
+        <h2 className="text-xl font-bold text-slate-900">Geometry: The Circle</h2>
+        <div className="flex gap-4 text-sm text-purple-700 font-mono bg-purple-50 px-4 py-2 rounded-lg border border-purple-200">
           <span>Area: {area.toFixed(1)} u²</span>
           <span>Circumference: {circumference.toFixed(1)} u</span>
         </div>
       </div>
 
-      <div className="bg-slate-900 rounded-xl overflow-hidden border border-white/10 relative h-[400px]">
+      <div className="bg-slate-50 rounded-xl overflow-hidden border border-slate-200 relative h-[400px]">
         <canvas ref={canvasRef} width={800} height={400} className="w-full h-full object-contain" />
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         <div className="space-y-6">
           <div>
-            <div className="flex justify-between text-sm mb-2 text-slate-300">
+            <div className="flex justify-between text-sm mb-2 text-slate-700 font-medium">
               <span>Radius (r)</span>
               <span>{radius} units</span>
             </div>
@@ -298,15 +298,15 @@ function GeometryExperiment() {
           </div>
         </div>
 
-        <div className="glass-strong rounded-xl p-4 border border-white/5 space-y-3">
+        <div className="bg-purple-50 rounded-xl p-4 border border-purple-100 space-y-3">
           <div className="flex items-center justify-between mb-2">
-            <div className="text-sm font-semibold text-purple-300 flex items-center gap-2"><Bot className="w-4 h-4"/> AI Analysis</div>
-            <button onClick={getAiExplanation} disabled={loadingAI} className="text-xs px-2 py-1 rounded bg-purple-500/20 text-purple-300 hover:bg-purple-500/30">
+            <div className="text-sm font-semibold text-purple-700 flex items-center gap-2"><Bot className="w-4 h-4"/> AI Analysis</div>
+            <button onClick={getAiExplanation} disabled={loadingAI} className="text-xs px-3 py-1.5 rounded-lg bg-purple-600 text-white hover:bg-purple-700 transition-colors shadow-sm">
               {loadingAI ? 'Analyzing...' : 'Analyze'}
             </button>
           </div>
           {explanation ? (
-             <p className="text-sm text-slate-300 leading-relaxed whitespace-pre-wrap">{explanation}</p>
+             <p className="text-sm text-slate-700 leading-relaxed whitespace-pre-wrap">{explanation}</p>
           ) : (
             <p className="text-sm text-slate-500 italic">Discover the relationship between radius, area (πr²), and circumference (2πr).</p>
           )}

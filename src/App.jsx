@@ -15,7 +15,7 @@ function PageLoader() {
     <div className="min-h-screen flex items-center justify-center">
       <div className="text-center space-y-4">
         <div className="spinner mx-auto" />
-        <p className="text-slate-400 text-sm">Loading EDUVERSE AI...</p>
+        <p className="text-slate-500 text-sm font-medium">Loading EDUVERSE AI...</p>
       </div>
     </div>
   )

@@ -26,7 +26,7 @@ export default function ParticleBackground() {
         this.speedX = (Math.random() - 0.5) * 0.3;
         this.speedY = (Math.random() - 0.5) * 0.3;
         this.opacity = Math.random() * 0.5 + 0.1;
-        const colors = ['0,212,255', '139,92,246', '236,72,153', '16,185,129'];
+        const colors = ['37,99,235', '79,70,229', '148,163,184', '14,165,233'];
         this.color = colors[Math.floor(Math.random() * colors.length)];
         this.life = 0;
         this.maxLife = Math.random() * 200 + 100;
@@ -62,7 +62,7 @@ export default function ParticleBackground() {
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = `rgba(139,92,246,${0.05 * (1 - dist / 100)})`;
+            ctx.strokeStyle = `rgba(59,130,246,${0.1 * (1 - dist / 100)})`;
             ctx.lineWidth = 0.5;
             ctx.stroke();
           }

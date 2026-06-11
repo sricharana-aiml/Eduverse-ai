@@ -27,12 +27,12 @@ export default function PhysicsLab() {
       <div className="max-w-7xl mx-auto py-8">
         <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
           <div className="flex items-center gap-3 mb-2">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-600 to-blue-500 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center shadow-md">
               <Atom className="w-5 h-5 text-white" />
             </div>
             <div>
-              <h1 className="text-2xl font-bold font-display gradient-text-green">Physics Lab</h1>
-              <p className="text-slate-400 text-sm">Interactive Science Simulations</p>
+              <h1 className="text-2xl font-bold font-display text-slate-900">Physics Lab</h1>
+              <p className="text-slate-500 text-sm">Interactive Science Simulations</p>
             </div>
           </div>
           <div className="flex gap-2 mt-4">
@@ -40,14 +40,14 @@ export default function PhysicsLab() {
               <button key={id} onClick={() => setActiveTab(id)}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all ${
                   activeTab === id
-                    ? 'bg-cyan-600/20 border border-cyan-500/40 text-cyan-300'
-                    : 'glass border border-white/10 text-slate-400 hover:text-white'
+                    ? 'bg-cyan-50 border border-cyan-200 text-cyan-700 shadow-sm'
+                    : 'bg-white border border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-50'
                 }`}>
                 <Icon className="w-4 h-4" />{label}
               </button>
             ))}
             <button onClick={() => setTutorOpen(true)}
-              className="ml-auto flex items-center gap-2 px-4 py-2 rounded-xl text-sm glass border border-violet-500/30 text-violet-300 hover:bg-violet-500/10 transition-all">
+              className="ml-auto flex items-center gap-2 px-4 py-2 rounded-xl text-sm bg-white border border-slate-200 text-blue-600 hover:bg-slate-50 transition-all shadow-sm">
               <Bot className="w-4 h-4" />Ask AI
             </button>
           </div>
@@ -60,18 +60,18 @@ export default function PhysicsLab() {
               {/* Sidebar */}
               <div className="lg:col-span-1 space-y-3">
                 {[
-                  { id: 'projectile', name: 'Projectile Motion', icon: ArrowRight, color: 'text-orange-400', bg: 'bg-orange-500/10' },
-                  { id: 'pendulum', name: 'Simple Pendulum', icon: RotateCcw, color: 'text-green-400', bg: 'bg-green-500/10' },
-                  { id: 'circuit', name: 'Electric Circuit', icon: Zap, color: 'text-yellow-400', bg: 'bg-yellow-500/10' }
+                  { id: 'projectile', name: 'Projectile Motion', icon: ArrowRight, color: 'text-orange-600', bg: 'bg-orange-100' },
+                  { id: 'pendulum', name: 'Simple Pendulum', icon: RotateCcw, color: 'text-green-600', bg: 'bg-green-100' },
+                  { id: 'circuit', name: 'Electric Circuit', icon: Zap, color: 'text-yellow-600', bg: 'bg-yellow-100' }
                 ].map(exp => (
                   <button key={exp.id} onClick={() => setActiveExp(exp.id)}
-                    className={`w-full flex items-center gap-3 p-4 rounded-2xl border transition-all text-left ${
-                      activeExp === exp.id ? 'border-cyan-500/50 bg-cyan-500/10' : 'border-white/10 glass hover:bg-white/5'
+                    className={`w-full flex items-center gap-3 p-4 rounded-2xl border transition-all text-left shadow-sm ${
+                      activeExp === exp.id ? 'border-cyan-200 bg-cyan-50' : 'border-slate-200 bg-white hover:bg-slate-50'
                     }`}>
                     <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${exp.bg}`}>
                       <exp.icon className={`w-5 h-5 ${exp.color}`} />
                     </div>
-                    <span className={`font-medium ${activeExp === exp.id ? 'text-white' : 'text-slate-400'}`}>{exp.name}</span>
+                    <span className={`font-medium ${activeExp === exp.id ? 'text-slate-900' : 'text-slate-600'}`}>{exp.name}</span>
                   </button>
                 ))}
               </div>
@@ -205,54 +205,54 @@ function ProjectileExperiment() {
   };
 
   return (
-    <div className="glass border border-cyan-500/20 rounded-2xl p-6 space-y-6">
+    <div className="bg-white border border-cyan-200 rounded-2xl p-6 space-y-6 shadow-sm">
       <div className="flex items-center justify-between">
-        <h2 className="text-xl font-bold text-white">Projectile Motion</h2>
-        <div className="flex gap-4 text-sm text-cyan-400 font-mono bg-cyan-900/20 px-4 py-2 rounded-lg border border-cyan-500/30">
+        <h2 className="text-xl font-bold text-slate-900">Projectile Motion</h2>
+        <div className="flex gap-4 text-sm text-cyan-700 font-mono bg-cyan-50 px-4 py-2 rounded-lg border border-cyan-200">
           <span>Distance: {maxDistance.toFixed(1)} m</span>
           <span>Max Height: {maxHeight.toFixed(1)} m</span>
         </div>
       </div>
 
-      <div className="bg-slate-900 rounded-xl overflow-hidden border border-white/10 relative h-[400px]">
+      <div className="bg-slate-50 rounded-xl overflow-hidden border border-slate-200 relative h-[400px]">
         <canvas ref={canvasRef} width={800} height={400} className="w-full h-full object-contain" />
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         <div className="space-y-6">
           <div>
-            <div className="flex justify-between text-sm mb-2 text-slate-300">
+            <div className="flex justify-between text-sm mb-2 text-slate-700 font-medium">
               <span>Velocity (v₀)</span>
               <span>{velocity} m/s</span>
             </div>
             <input type="range" min="10" max="50" value={velocity} onChange={e => setVelocity(Number(e.target.value))} className="w-full" disabled={playing} />
           </div>
           <div>
-            <div className="flex justify-between text-sm mb-2 text-slate-300">
+            <div className="flex justify-between text-sm mb-2 text-slate-700 font-medium">
               <span>Launch Angle (θ)</span>
               <span>{angle}°</span>
             </div>
             <input type="range" min="10" max="80" value={angle} onChange={e => setAngle(Number(e.target.value))} className="w-full" disabled={playing} />
           </div>
           <div className="flex gap-2">
-            <button onClick={togglePlay} className="flex-1 flex justify-center items-center gap-2 py-2.5 rounded-xl bg-cyan-600 text-white font-medium hover:bg-cyan-500 transition-colors">
+            <button onClick={togglePlay} className="flex-1 flex justify-center items-center gap-2 py-2.5 rounded-xl bg-cyan-600 text-white font-medium hover:bg-cyan-700 transition-colors shadow-sm">
               {playing ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />} {playing ? 'Pause' : 'Launch'}
             </button>
-            <button onClick={() => { setTime(0); setPlaying(false); draw(0); }} className="px-4 py-2.5 rounded-xl glass border border-white/20 text-slate-300 hover:text-white transition-colors">
+            <button onClick={() => { setTime(0); setPlaying(false); draw(0); }} className="px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors shadow-sm">
               <RotateCcw className="w-4 h-4" />
             </button>
           </div>
         </div>
 
-        <div className="glass-strong rounded-xl p-4 border border-white/5 space-y-3">
+        <div className="bg-cyan-50 rounded-xl p-4 border border-cyan-100 space-y-3">
           <div className="flex items-center justify-between mb-2">
-            <div className="text-sm font-semibold text-cyan-300 flex items-center gap-2"><Bot className="w-4 h-4"/> AI Analysis</div>
-            <button onClick={getAiExplanation} disabled={loadingAI} className="text-xs px-2 py-1 rounded bg-cyan-500/20 text-cyan-300 hover:bg-cyan-500/30">
+            <div className="text-sm font-semibold text-cyan-700 flex items-center gap-2"><Bot className="w-4 h-4"/> AI Analysis</div>
+            <button onClick={getAiExplanation} disabled={loadingAI} className="text-xs px-3 py-1.5 rounded-lg bg-cyan-600 text-white hover:bg-cyan-700 transition-colors shadow-sm">
               {loadingAI ? 'Analyzing...' : 'Analyze'}
             </button>
           </div>
           {explanation ? (
-             <p className="text-sm text-slate-300 leading-relaxed whitespace-pre-wrap">{explanation}</p>
+             <p className="text-sm text-slate-700 leading-relaxed whitespace-pre-wrap">{explanation}</p>
           ) : (
             <p className="text-sm text-slate-500 italic">Click analyze to get an AI explanation of these specific parameters.</p>
           )}
@@ -347,55 +347,55 @@ function PendulumExperiment() {
   };
 
   return (
-    <div className="glass border border-green-500/20 rounded-2xl p-6 space-y-6">
+    <div className="bg-white border border-green-200 rounded-2xl p-6 space-y-6 shadow-sm">
       <div className="flex items-center justify-between">
-        <h2 className="text-xl font-bold text-white">Simple Pendulum</h2>
-        <div className="flex gap-4 text-sm text-green-400 font-mono bg-green-900/20 px-4 py-2 rounded-lg border border-green-500/30">
+        <h2 className="text-xl font-bold text-slate-900">Simple Pendulum</h2>
+        <div className="flex gap-4 text-sm text-green-700 font-mono bg-green-50 px-4 py-2 rounded-lg border border-green-200">
           <span>Period (T): {period.toFixed(2)} s</span>
         </div>
       </div>
 
-      <div className="bg-slate-900 rounded-xl overflow-hidden border border-white/10 relative h-[400px]">
+      <div className="bg-slate-50 rounded-xl overflow-hidden border border-slate-200 relative h-[400px]">
         <canvas ref={canvasRef} width={800} height={400} className="w-full h-full object-contain" />
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         <div className="space-y-6">
           <div>
-            <div className="flex justify-between text-sm mb-2 text-slate-300">
+            <div className="flex justify-between text-sm mb-2 text-slate-700 font-medium">
               <span>String Length (L)</span>
               <span>{length} m</span>
             </div>
             <input type="range" min="1" max="20" step="1" value={length} onChange={e => setLength(Number(e.target.value))} className="w-full" />
           </div>
           <div>
-            <div className="flex justify-between text-sm mb-2 text-slate-300">
+            <div className="flex justify-between text-sm mb-2 text-slate-700 font-medium">
               <span>Gravity (g)</span>
               <span>{gravity} m/s² {gravity===9.8?'(Earth)':gravity===1.6?'(Moon)':gravity===24.8?'(Jupiter)':''}</span>
             </div>
             <input type="range" min="1" max="25" step="0.1" value={gravity} onChange={e => setGravity(Number(e.target.value))} className="w-full" />
             <div className="flex justify-between mt-1 text-xs text-slate-500">
-              <button onClick={()=>setGravity(1.6)}>Moon</button>
-              <button onClick={()=>setGravity(9.8)}>Earth</button>
-              <button onClick={()=>setGravity(24.8)}>Jupiter</button>
+              <button onClick={()=>setGravity(1.6)} className="hover:text-slate-900">Moon</button>
+              <button onClick={()=>setGravity(9.8)} className="hover:text-slate-900">Earth</button>
+              <button onClick={()=>setGravity(24.8)} className="hover:text-slate-900">Jupiter</button>
             </div>
           </div>
           <div className="flex gap-2">
-            <button onClick={() => setPlaying(!playing)} className="flex-1 flex justify-center items-center gap-2 py-2.5 rounded-xl bg-green-600 text-white font-medium hover:bg-green-500 transition-colors">
+            <button onClick={() => setPlaying(!playing)} className="flex-1 flex justify-center items-center gap-2 py-2.5 rounded-xl bg-green-600 text-white font-medium hover:bg-green-700 transition-colors shadow-sm">
               {playing ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />} {playing ? 'Pause' : 'Swing'}
             </button>
           </div>
         </div>
 
-        <div className="glass-strong rounded-xl p-4 border border-white/5 space-y-3">
+        <div className="bg-green-50 rounded-xl p-4 border border-green-100 space-y-3">
           <div className="flex items-center justify-between mb-2">
-            <div className="text-sm font-semibold text-green-300 flex items-center gap-2"><Bot className="w-4 h-4"/> AI Analysis</div>
-            <button onClick={getAiExplanation} disabled={loadingAI} className="text-xs px-2 py-1 rounded bg-green-500/20 text-green-300 hover:bg-green-500/30">
+            <div className="text-sm font-semibold text-green-700 flex items-center gap-2"><Bot className="w-4 h-4"/> AI Analysis</div>
+            <button onClick={getAiExplanation} disabled={loadingAI} className="text-xs px-3 py-1.5 rounded-lg bg-green-600 text-white hover:bg-green-700 transition-colors shadow-sm">
               {loadingAI ? 'Analyzing...' : 'Analyze'}
             </button>
           </div>
           {explanation ? (
-             <p className="text-sm text-slate-300 leading-relaxed whitespace-pre-wrap">{explanation}</p>
+             <p className="text-sm text-slate-700 leading-relaxed whitespace-pre-wrap">{explanation}</p>
           ) : (
             <p className="text-sm text-slate-500 italic">Click analyze to understand how length and gravity affect the swing.</p>
           )}
@@ -429,63 +429,63 @@ function CircuitExperiment() {
   };
 
   return (
-    <div className="glass border border-yellow-500/20 rounded-2xl p-6 space-y-6">
+    <div className="bg-white border border-yellow-200 rounded-2xl p-6 space-y-6 shadow-sm">
       <div className="flex items-center justify-between">
-        <h2 className="text-xl font-bold text-white">Electric Circuit Builder</h2>
-        <div className="flex gap-4 text-sm text-yellow-400 font-mono bg-yellow-900/20 px-4 py-2 rounded-lg border border-yellow-500/30">
+        <h2 className="text-xl font-bold text-slate-900">Electric Circuit Builder</h2>
+        <div className="flex gap-4 text-sm text-yellow-700 font-mono bg-yellow-50 px-4 py-2 rounded-lg border border-yellow-200">
           <span>Current (I): {closed ? currentMA.toFixed(1) : 0} mA</span>
           <span>Power (P): {closed ? (power*1000).toFixed(1) : 0} mW</span>
         </div>
       </div>
 
-      <div className="bg-slate-900 rounded-xl overflow-hidden border border-white/10 relative h-[400px] flex items-center justify-center p-8">
+      <div className="bg-slate-50 rounded-xl overflow-hidden border border-slate-200 relative h-[400px] flex items-center justify-center p-8">
         
         {/* Schematic Drawing */}
-        <div className="relative w-full max-w-md h-64 border-4 border-slate-700 rounded-lg flex items-center justify-center">
+        <div className="relative w-full max-w-md h-64 border-4 border-slate-300 rounded-lg flex items-center justify-center bg-white shadow-inner">
           
           {/* Top Wire with Switch */}
-          <div className="absolute top-[-4px] left-1/4 right-1/4 h-2 flex justify-center items-center bg-slate-900">
-             <button onClick={() => setClosed(!closed)} className="bg-slate-800 border-2 border-slate-600 rounded px-4 py-1 text-xs text-white hover:bg-slate-700">
+          <div className="absolute top-[-4px] left-1/4 right-1/4 h-2 flex justify-center items-center bg-white">
+             <button onClick={() => setClosed(!closed)} className="bg-slate-100 border-2 border-slate-300 rounded px-4 py-1 text-xs text-slate-700 hover:bg-slate-200 transition-colors shadow-sm">
                {closed ? '- [CLOSED] -' : '/ [OPEN] -'}
              </button>
           </div>
 
           {/* Left Wire with Battery */}
-          <div className="absolute left-[-4px] top-1/4 bottom-1/4 w-4 flex justify-center items-center bg-slate-900">
+          <div className="absolute left-[-4px] top-1/4 bottom-1/4 w-4 flex justify-center items-center bg-white">
             <div className="flex flex-col items-center">
               <div className="w-8 h-1 bg-yellow-500" />
               <div className="w-4 h-1 bg-yellow-500 mt-1" />
               <div className="w-8 h-1 bg-yellow-500 mt-1" />
               <div className="w-4 h-1 bg-yellow-500 mt-1" />
-              <span className="text-xs font-mono text-yellow-400 absolute left-8">{voltage}V</span>
+              <span className="text-xs font-mono text-yellow-600 font-medium absolute left-8">{voltage}V</span>
             </div>
           </div>
 
           {/* Right Wire with Resistor */}
-          <div className="absolute right-[-4px] top-1/4 bottom-1/4 w-4 flex justify-center items-center bg-slate-900">
+          <div className="absolute right-[-4px] top-1/4 bottom-1/4 w-4 flex justify-center items-center bg-white">
             <div className="flex flex-col items-center">
               {/* Zigzag for resistor */}
               <svg width="20" height="40" viewBox="0 0 20 40">
                 <polyline points="10,0 20,5 0,15 20,25 0,35 10,40" fill="none" stroke="#f97316" strokeWidth="2" />
               </svg>
-              <span className="text-xs font-mono text-orange-400 absolute right-8">{resistance}Ω</span>
+              <span className="text-xs font-mono text-orange-600 font-medium absolute right-8">{resistance}Ω</span>
             </div>
           </div>
 
           {/* Bottom Wire with LED */}
-          <div className="absolute bottom-[-4px] left-1/4 right-1/4 h-4 flex justify-center items-center bg-slate-900">
+          <div className="absolute bottom-[-4px] left-1/4 right-1/4 h-4 flex justify-center items-center bg-white">
             <div className="relative">
               {/* LED Symbol */}
               <svg width="30" height="30" viewBox="0 0 30 30">
-                <polygon points="5,15 25,5 25,25" fill={isBurned ? '#333' : closed ? '#ef4444' : '#64748b'} />
-                <line x1="5" y1="5" x2="5" y2="25" stroke={isBurned ? '#333' : closed ? '#ef4444' : '#64748b'} strokeWidth="2" />
+                <polygon points="5,15 25,5 25,25" fill={isBurned ? '#333' : closed ? '#ef4444' : '#94a3b8'} />
+                <line x1="5" y1="5" x2="5" y2="25" stroke={isBurned ? '#333' : closed ? '#ef4444' : '#94a3b8'} strokeWidth="2" />
               </svg>
               {/* Glow */}
               {closed && !isBurned && (
                 <div className="absolute inset-0 bg-red-500 blur-md rounded-full" style={{ opacity: brightness * 0.8, transform: 'scale(2)' }} />
               )}
               {isBurned && closed && (
-                <span className="absolute -top-6 left-1/2 -translate-x-1/2 text-xs text-slate-400 whitespace-nowrap">💥 POP!</span>
+                <span className="absolute -top-6 left-1/2 -translate-x-1/2 text-xs text-slate-500 font-medium whitespace-nowrap">💥 POP!</span>
               )}
             </div>
           </div>
@@ -493,7 +493,7 @@ function CircuitExperiment() {
           {/* Animated Electrons */}
           {closed && !isBurned && (
             <div className="absolute inset-0 pointer-events-none">
-              <div className="absolute top-0 right-0 w-3 h-3 bg-blue-400 rounded-full blur-sm" style={{animation: `spin ${Math.max(0.5, 4 - currentMA/10)}s linear infinite`}} />
+              <div className="absolute top-0 right-0 w-3 h-3 bg-blue-500 rounded-full blur-[2px]" style={{animation: `spin ${Math.max(0.5, 4 - currentMA/10)}s linear infinite`}} />
             </div>
           )}
         </div>
@@ -503,14 +503,14 @@ function CircuitExperiment() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         <div className="space-y-6">
           <div>
-            <div className="flex justify-between text-sm mb-2 text-slate-300">
+            <div className="flex justify-between text-sm mb-2 text-slate-700 font-medium">
               <span>Voltage (V) - Battery</span>
               <span>{voltage} V</span>
             </div>
             <input type="range" min="1" max="24" step="1" value={voltage} onChange={e => setVoltage(Number(e.target.value))} className="w-full" />
           </div>
           <div>
-            <div className="flex justify-between text-sm mb-2 text-slate-300">
+            <div className="flex justify-between text-sm mb-2 text-slate-700 font-medium">
               <span>Resistance (R)</span>
               <span>{resistance} Ω</span>
             </div>
@@ -518,15 +518,15 @@ function CircuitExperiment() {
           </div>
         </div>
 
-        <div className="glass-strong rounded-xl p-4 border border-white/5 space-y-3">
+        <div className="bg-yellow-50 rounded-xl p-4 border border-yellow-100 space-y-3">
           <div className="flex items-center justify-between mb-2">
-            <div className="text-sm font-semibold text-yellow-300 flex items-center gap-2"><Bot className="w-4 h-4"/> AI Analysis</div>
-            <button onClick={getAiExplanation} disabled={loadingAI} className="text-xs px-2 py-1 rounded bg-yellow-500/20 text-yellow-300 hover:bg-yellow-500/30">
+            <div className="text-sm font-semibold text-yellow-700 flex items-center gap-2"><Bot className="w-4 h-4"/> AI Analysis</div>
+            <button onClick={getAiExplanation} disabled={loadingAI} className="text-xs px-3 py-1.5 rounded-lg bg-yellow-600 text-white hover:bg-yellow-700 transition-colors shadow-sm">
               {loadingAI ? 'Analyzing...' : 'Analyze'}
             </button>
           </div>
           {explanation ? (
-             <p className="text-sm text-slate-300 leading-relaxed whitespace-pre-wrap">{explanation}</p>
+             <p className="text-sm text-slate-700 leading-relaxed whitespace-pre-wrap">{explanation}</p>
           ) : (
             <p className="text-sm text-slate-500 italic">Ohm's Law: I = V/R. Build your circuit and click analyze to let AI explain what happens!</p>
           )}
